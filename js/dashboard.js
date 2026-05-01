@@ -55,7 +55,7 @@ async function init() {
 
 // ===== SOCKET =====
 function connectSocket() {
-  socket = io('http://localhost:5000');
+  socket = io('https://chowfast-backend-production.up.railway.app');
   const rider = riderApi.getRider();
   socket.emit('rider:join', rider.id);
 

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Dashboard — ChowFast</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="rider-nav">
+  <div class="rider-brand">🛵 <span>ChowFast</span> Rider</div>
+  <div class="rider-nav-right">
+    <div class="online-toggle" id="onlineToggle" onclick="toggleOnline()">
+      <div class="toggle-dot"></div>
+      <span id="onlineLabel">Go Online</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- HEADER STATS -->
+<div class="rider-header">
+  <div class="container">
+    <div class="rider-greeting">
+      <div>
+        <p class="greeting-sub">Welcome back,</p>
+        <h1 class="greeting-name" id="riderName">Rider</h1>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">Offline</span>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val" id="statDeliveries">0</div>
+        <div class="stat-lbl">Total Deliveries</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statEarnings">₦0</div>
+        <div class="stat-lbl">Total Earnings</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statRating">—</div>
+        <div class="stat-lbl">Rating</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container rider-content">
+
+  <!-- ACTIVE ORDER (if any) -->
+  <div id="activeOrderSection" style="display:none">
+    <h2 class="section-heading">🔥 Active Delivery</h2>
+    <div class="active-order-card" id="activeOrderCard"></div>
+  </div>
+
+  <!-- AVAILABLE ORDERS -->
+  <div id="availableSection">
+    <div class="section-row">
+      <h2 class="section-heading">Available Pickups</h2>
+      <button class="btn btn-ghost btn-sm" onclick="loadAvailableOrders()">↻ Refresh</button>
+    </div>
+    <div id="availableOrders">
+      <div class="offline-notice" id="offlineNotice">
+        <span>📴</span>
+        <p>You're offline. Go online to see available orders.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div style="margin-top:40px">
+    <h2 class="section-heading">Recent Deliveries</h2>
+    <div id="deliveryHistory"></div>
+  </div>
+</div>
+
+<!-- NEW ORDER NOTIFICATION -->
+<div class="order-alert" id="orderAlert" style="display:none">
+  <div class="order-alert-inner" id="orderAlertInner"></div>
+</div>
+
+<script src="../shared/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
